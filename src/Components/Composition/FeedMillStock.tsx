@@ -1,19 +1,19 @@
 import { useEffect, useState, useRef, useLayoutEffect } from "react";
-import { compositionApi, batchApi, inventoryItemApi, getTenantId, tenantFeatureApi } from "../services/api";
+import { compositionApi, batchApi, inventoryItemApi, getTenantId, tenantFeatureApi } from "../../services/api";
 import { format } from 'date-fns';
-import { InventoryItemResponse, InventoryItemCategory } from "../types/InventoryItem";
-import { BatchResponse } from "../types/batch";
+import { InventoryItemResponse, InventoryItemCategory } from "../../types/InventoryItem";
+import { BatchResponse } from "../../types/batch";
 import CompositionForm from "./CompositionForm";
 import { StylesConfig, SingleValue } from 'react-select';
-import { InventoryItemInComposition } from "../types/compositon";
-import StyledSelect from './Common/StyledSelect';
+import { InventoryItemInComposition } from "../../types/compositon";
+import StyledSelect from '../Common/StyledSelect';
 import { toast } from "react-toastify";
 import { useNavigate } from 'react-router-dom';
-import CustomDatePicker from "./Common/CustomDatePicker";
-import { useSubscription } from "./context/SubscriptionContext";
-import SubscriptionWarning from "./Common/SubscriptionWarning";
-import { useShortcuts } from './context/KeyboardShortcutContext';
-import KeyboardShortcutsIndicator from './Common/KeyboardShortcutsIndicator';
+import CustomDatePicker from "../Common/CustomDatePicker";
+import { useSubscription } from "../context/SubscriptionContext";
+import SubscriptionWarning from "../Common/SubscriptionWarning";
+import { useShortcuts } from '../context/KeyboardShortcutContext';
+import KeyboardShortcutsIndicator from '../Common/KeyboardShortcutsIndicator';
 
 function FeedMillStock() {
   type ViewState = "view" | "edit" | "add" | "use-composition";
@@ -489,14 +489,14 @@ function FeedMillStock() {
           >
             Composition History
           </button>
-{!isInventoryRestricted && (
-          <button
-            onClick={() => navigate('/inventory/usage-history')}
-            className="btn btn-outline-info"
-          >
-            Inventory History
-          </button>
-        )}
+          {!isInventoryRestricted && (
+            <button
+              onClick={() => navigate('/inventory/usage-history')}
+              className="btn btn-outline-info"
+            >
+              Inventory History
+            </button>
+          )}
         </div>
       </div>
       {selectedComposition && viewState !== "edit" && viewState !== "add" && (
