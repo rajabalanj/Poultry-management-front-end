@@ -1,19 +1,19 @@
 import { useEffect, useState, useRef } from 'react';
 import { toast } from 'react-toastify';
 import { Modal, Button, Form, Table } from 'react-bootstrap';
-import PageHeader from './Layout/PageHeader';
-import Loading from './Common/Loading';
-import { inventoryItemApi } from '../services/api';
-import { InventoryStockLevel, DailyStockReportEntry } from '../types/inventoryStockLevel';
-import { InventoryItemCategory } from '../types/InventoryItem';
-import StyledSelect from './Common/StyledSelect';
+import PageHeader from '../Layout/PageHeader';
+import Loading from '../Common/Loading';
+import { inventoryItemApi } from '../../services/api';
+import { InventoryStockLevel, DailyStockReportEntry } from '../../types/inventoryStockLevel';
+import { InventoryItemCategory } from '../../types/InventoryItem';
+import StyledSelect from '../Common/StyledSelect';
 import { toPng } from 'html-to-image';
-import { exportTableToExcel } from '../utility/export-utils';
-import CustomPagination from './Common/CustomPagination';
-import { useTableKeyboardNavigation } from '../hooks/useTableKeyboardNavigation';
-import KeyboardShortcutsIndicator from './Common/KeyboardShortcutsIndicator';
-import { usePageShortcuts } from '../hooks/usePageShortcuts';
-import { useModalScope } from '../hooks/useModalScope';
+import { exportTableToExcel } from '../../utility/export-utils';
+import CustomPagination from '../Common/CustomPagination';
+import { useTableKeyboardNavigation } from '../../hooks/useTableKeyboardNavigation';
+import KeyboardShortcutsIndicator from '../Common/KeyboardShortcutsIndicator';
+import { usePageShortcuts } from '../../hooks/usePageShortcuts';
+import { useModalScope } from '../../hooks/useModalScope';
 
 const InventoryStockLevelReport = () => {
   const [reportData, setReportData] = useState<InventoryStockLevel[]>([]);

@@ -1,20 +1,20 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
-import { inventoryItemApi, batchApi, getTenantId, tenantFeatureApi } from "../services/api";
-import PageHeader from "./Layout/PageHeader";
+import { inventoryItemApi, batchApi, getTenantId, tenantFeatureApi } from "../../services/api";
+import PageHeader from "../Layout/PageHeader";
 import { Modal, Button, Card, Row, Col } from "react-bootstrap";
 import { toast } from "react-toastify";
-import { InventoryItemResponse } from "../types/InventoryItem";
-import { InventoryItemUsageResponse } from "../types/InventoryItemUsage";
-import { BatchResponse } from "../types/batch";
+import { InventoryItemResponse } from "../../types/InventoryItem";
+import { InventoryItemUsageResponse } from "../../types/InventoryItemUsage";
+import { BatchResponse } from "../../types/batch";
 import { toPng } from 'html-to-image';
-import { exportTableToExcel } from '../utility/export-utils';
-import Loading from './Common/Loading';
-import CustomDatePicker from './Common/CustomDatePicker';
-import { toYYYYMMDD } from '../utility/date-utils';
-import { useSubscription } from "./context/SubscriptionContext";
-import SubscriptionWarning from "./Common/SubscriptionWarning";
-import CustomPagination from "./Common/CustomPagination";
+import { exportTableToExcel } from '../../utility/export-utils';
+import Loading from '../Common/Loading';
+import CustomDatePicker from '../Common/CustomDatePicker';
+import { toYYYYMMDD } from '../../utility/date-utils';
+import { useSubscription } from "../context/SubscriptionContext";
+import SubscriptionWarning from "../Common/SubscriptionWarning";
+import CustomPagination from "../Common/CustomPagination";
 
 
 const InventoryUsageHistory = () => {
@@ -49,7 +49,7 @@ const InventoryUsageHistory = () => {
         const response = item_id
           ? await inventoryItemApi.getInventoryItemUsageHistoryById(Number(item_id), offset, limit, startDateStr, endDateStr)
           : await inventoryItemApi.getInventoryItemUsageHistory(offset, limit, startDateStr, endDateStr);
-        
+
         setHistory(response.data);
         setTotalItems(response.total);
       } catch (err) {
@@ -73,13 +73,13 @@ const InventoryUsageHistory = () => {
           restricted = features.some(f => f.feature_name === 'BATCH_MANAGEMENT' && f.is_restricted);
           setIsBatchRestricted(restricted);
         }
-      } catch (e) {}
+      } catch (e) { }
 
       const batchPromise = restricted ? Promise.resolve([]) : batchApi.getBatches();
       const itemPromise = item_id ? inventoryItemApi.getInventoryItem(Number(item_id)) : Promise.resolve(null);
-      
+
       const [batchesResult, itemResult] = await Promise.allSettled([batchPromise, itemPromise]);
-      
+
       if (batchesResult.status === 'fulfilled') {
         setBatches(batchesResult.value);
       } else {
@@ -163,7 +163,7 @@ const InventoryUsageHistory = () => {
         </Card>
 
         {loading && <Loading message="Loading history..." />}
-        
+
         {!loading && !error && (
           <>
             <div className="mb-3 d-flex justify-content-end gap-2">

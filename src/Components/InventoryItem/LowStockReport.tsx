@@ -1,15 +1,15 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { toast } from 'react-toastify';
-import PageHeader from './Layout/PageHeader';
-import Loading from './Common/Loading';
-import { inventoryItemApi } from '../services/api';
-import { InventoryStockLevel } from '../types/inventoryStockLevel';
+import PageHeader from '../Layout/PageHeader';
+import Loading from '../Common/Loading';
+import { inventoryItemApi } from '../../services/api';
+import { InventoryStockLevel } from '../../types/inventoryStockLevel';
 import { toPng } from 'html-to-image';
-import { exportTableToExcel } from '../utility/export-utils';
-import CustomPagination from './Common/CustomPagination';
-import KeyboardShortcutsIndicator from './Common/KeyboardShortcutsIndicator';
-import { usePageShortcuts } from '../hooks/usePageShortcuts';
+import { exportTableToExcel } from '../../utility/export-utils';
+import CustomPagination from '../Common/CustomPagination';
+import KeyboardShortcutsIndicator from '../Common/KeyboardShortcutsIndicator';
+import { usePageShortcuts } from '../../hooks/usePageShortcuts';
 
 const LowStockReport = () => {
   const [reportData, setReportData] = useState<InventoryStockLevel[]>([]);
