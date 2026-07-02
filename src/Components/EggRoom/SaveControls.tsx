@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSubscription } from './context/SubscriptionContext';
+import { useSubscription } from '../context/SubscriptionContext';
 
 interface SaveControlsProps {
   editing: boolean;
@@ -19,16 +19,16 @@ export const SaveControls: React.FC<SaveControlsProps> = ({
   const { isSubscriptionPaid } = useSubscription();
 
   return (
-    
+
     <button
       type="submit"
       className={`btn btn-primary ${className || ''}`}
       disabled={loading || isSubscriptionPaid === false}
       onClick={onSave}
       style={{
-    minWidth: '140px',
-    ...style
-  }}
+        minWidth: '140px',
+        ...style
+      }}
     >
       {loading ? (
         <span className="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true" />

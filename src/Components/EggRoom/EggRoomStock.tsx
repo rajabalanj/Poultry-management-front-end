@@ -1,22 +1,22 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useEggRoomStock } from '../hooks/useEggRoomStock';
-import CustomDatePicker from './Common/CustomDatePicker';
-import { StockFormSection } from '../Components/StockFormSection';
-import { SaveControls } from '../Components/SaveControls';
-import PageHeader from '../Components/Layout/PageHeader';
+import { useEggRoomStock } from '../../hooks/useEggRoomStock';
+import CustomDatePicker from '../Common/CustomDatePicker';
+import { StockFormSection } from '../EggRoom/StockFormSection';
+import { SaveControls } from '../EggRoom/SaveControls';
+import PageHeader from '../Layout/PageHeader';
 import { useMediaQuery } from 'react-responsive';
-import { EggRoomStockEntry } from '../types/eggRoomReport';
-import { eggRoomReportApi } from '../services/api';
+import { EggRoomStockEntry } from '../../types/eggRoomReport';
+import { eggRoomReportApi } from '../../services/api';
 import * as htmlToImage from 'html-to-image';
 import { toast } from 'react-toastify';
-import { exportTableToExcel } from '../utility/export-utils';
-import { toYYYYMMDD } from '../utility/date-utils';
-import SubscriptionWarning from '../Components/Common/SubscriptionWarning';
-import CustomPagination from './Common/CustomPagination';
-import { useShortcuts } from './context/KeyboardShortcutContext';
-import { usePageShortcuts } from '../hooks/usePageShortcuts';
-import { useTableKeyboardNavigation } from '../hooks/useTableKeyboardNavigation';
-import KeyboardShortcutsIndicator from './Common/KeyboardShortcutsIndicator';
+import { exportTableToExcel } from '../../utility/export-utils';
+import { toYYYYMMDD } from '../../utility/date-utils';
+import SubscriptionWarning from '../Common/SubscriptionWarning';
+import CustomPagination from '../Common/CustomPagination';
+import { useShortcuts } from '../context/KeyboardShortcutContext';
+import { usePageShortcuts } from '../../hooks/usePageShortcuts';
+import { useTableKeyboardNavigation } from '../../hooks/useTableKeyboardNavigation';
+import KeyboardShortcutsIndicator from '../Common/KeyboardShortcutsIndicator';
 
 // Define a common type for the fields to ensure consistency
 type StockFieldConfig = {

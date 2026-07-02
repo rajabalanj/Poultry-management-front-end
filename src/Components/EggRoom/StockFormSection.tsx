@@ -1,5 +1,5 @@
 import React from 'react';
-import { EggRoomStockEntry } from '../types/eggRoomReport';
+import { EggRoomStockEntry } from '../../types/eggRoomReport';
 
 interface StockFormSectionProps {
   config: {
