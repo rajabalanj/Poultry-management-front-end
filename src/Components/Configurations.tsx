@@ -3,7 +3,7 @@ import PageHeader from "./Layout/PageHeader";
 import { configApi, batchApi, bovansApi, eggRoomReportApi, financialSettingsApi, chartOfAccountsApi, AppConfigKey, getTenantId, tenantFeatureApi } from "../services/api";
 import { toast } from "react-toastify";
 import CustomDatePicker from "./Common/CustomDatePicker";
-import BatchConfig from "./BatchConfig";
+import BatchConfig from "./Batch/BatchConfig";
 import { BovansPerformance } from "../types/bovans"; // Import BovansPerformance type
 import { format } from 'date-fns'; // For date formatting
 import type { FinancialSettings as IFinancialSettings, UpdateFinancialSettings } from "../types/financialSettings";

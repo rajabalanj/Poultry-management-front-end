@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { batchApi, shedApi} from '../../../services/api';
+import { batchApi, shedApi} from '../../services/api';
 import { toast } from 'react-toastify';
-import PageHeader from '../../Layout/PageHeader';
+import PageHeader from '../Layout/PageHeader';
 import { useLocation } from 'react-router-dom';
-import CustomDatePicker from '../../Common/CustomDatePicker';
-import { ShedResponse } from '../../../types/shed';
-import { useSubscription } from '../../context/SubscriptionContext';
-import { useShortcuts } from '../../context/KeyboardShortcutContext';
-import SubscriptionWarning from "../../Common/SubscriptionWarning"; // adjust path as needed
-import KeyboardShortcutsIndicator from "../../Common/KeyboardShortcutsIndicator";
+import CustomDatePicker from '../Common/CustomDatePicker';
+import { ShedResponse } from '../../types/shed';
+import { useSubscription } from '../context/SubscriptionContext';
+import { useShortcuts } from '../context/KeyboardShortcutContext';
+import SubscriptionWarning from "../Common/SubscriptionWarning"; // adjust path as needed
+import KeyboardShortcutsIndicator from "../Common/KeyboardShortcutsIndicator";
 
 const AddBatch: React.FC = () => {
   const [batch_no, setBatchNo] = useState('');

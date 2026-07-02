@@ -1,24 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { dailyBatchApi, shedApi, configApi, inventoryItemApi, compositionApi, AppConfigKey } from '../../../services/api';
-import { DailyBatch } from '../../../types/daily_batch';
-import { ShedResponse } from '../../../types/shed';
-import { InventoryUsageSummary } from '../../../types/InventoryUsageSummary';
+import { dailyBatchApi, shedApi, configApi, inventoryItemApi, compositionApi, AppConfigKey } from '../../services/api';
+import { DailyBatch } from '../../types/daily_batch';
+import { ShedResponse } from '../../types/shed';
+import { InventoryUsageSummary } from '../../types/InventoryUsageSummary';
 import { toast } from 'react-toastify';
-import PageHeader from '../../Layout/PageHeader';
-import HeaderCardGroup from '../../Dashboard/HeaderCardGroup';
-import GraphsSection from '../../Dashboard/GraphsSection';
-import ListModal from '../../Common/ListModal'; // Import ListModal
-import CustomDatePicker from '../../Common/CustomDatePicker';
-import Loading from '../../Common/Loading';
-import { useEscapeKey } from '../../../hooks/useEscapeKey';
-import { InventoryItemUsageResponse } from '../../../types/InventoryItemUsage';
+import PageHeader from '../Layout/PageHeader';
+import HeaderCardGroup from '../Dashboard/HeaderCardGroup';
+import GraphsSection from '../Dashboard/GraphsSection';
+import ListModal from '../Common/ListModal'; // Import ListModal
+import CustomDatePicker from '../Common/CustomDatePicker';
+import Loading from '../Common/Loading';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { InventoryItemUsageResponse } from '../../types/InventoryItemUsage';
 import { Bird, Package, Egg } from 'lucide-react';
-import { useSubscription } from '../../context/SubscriptionContext';
-import SubscriptionWarning from "../../Common/SubscriptionWarning"; // adjust path as needed
-import { useShortcuts } from '../../context/KeyboardShortcutContext';
-import KeyboardShortcutsIndicator from '../../Common/KeyboardShortcutsIndicator';
-import { CompositionUsage } from '../../../types/compositon';
+import { useSubscription } from '../context/SubscriptionContext';
+import SubscriptionWarning from "../Common/SubscriptionWarning"; // adjust path as needed
+import { useShortcuts } from '../context/KeyboardShortcutContext';
+import KeyboardShortcutsIndicator from '../Common/KeyboardShortcutsIndicator';
+import { CompositionUsage } from '../../types/compositon';
 
 const BatchDetails: React.FC = () => {
   const navigate = useNavigate();

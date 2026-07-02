@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HeaderCardGroup from './HeaderCardGroup';
 import GraphsSection from './GraphsSection';
-import BatchTable from '../BatchTable';
+import BatchTable from '../Batch/BatchTable';
 import { dailyBatchApi, compositionApi, shedApi, configApi, inventoryItemApi, AppConfigKey } from '../../services/api';
 import { DailyBatch } from '../../types/daily_batch';
 import { ShedResponse } from '../../types/shed';

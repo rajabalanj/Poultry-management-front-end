@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { batchApi } from '../../../services/api';
-import { BatchResponse, BatchUpdate } from '../../../types/batch';
+import { batchApi } from '../../services/api';
+import { BatchResponse, BatchUpdate } from '../../types/batch';
 import { toast } from 'react-toastify';
-import PageHeader from '../../Layout/PageHeader';
-import Loading from '../../Common/Loading';
-import CustomDatePicker from '../../Common/CustomDatePicker';
-import { useSubscription } from '../../context/SubscriptionContext';
-import SubscriptionWarning from "../../Common/SubscriptionWarning"; // adjust path as needed
+import PageHeader from '../Layout/PageHeader';
+import Loading from '../Common/Loading';
+import CustomDatePicker from '../Common/CustomDatePicker';
+import { useSubscription } from '../context/SubscriptionContext';
+import SubscriptionWarning from "../Common/SubscriptionWarning"; // adjust path as needed
 
 const EditBatchSimple: React.FC = () => {
   const { batchId } = useParams<{ batchId: string }>();

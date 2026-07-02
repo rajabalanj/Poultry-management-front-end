@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
-import { BatchResponse } from "../types/batch";
-import Loading from './Common/Loading';
-import BatchCard from "./Batch/BatchCard";
+import { BatchResponse } from "../../types/batch";
+import Loading from '../Common/Loading';
+import BatchCard from "./BatchCard";
 
 interface BatchConfigProps {
   batches: BatchResponse[];
