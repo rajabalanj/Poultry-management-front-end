@@ -6,6 +6,7 @@ import PageHeader from '../Layout/PageHeader';
 import { useLocation } from 'react-router-dom';
 import CustomDatePicker from '../Common/CustomDatePicker';
 import { ShedResponse } from '../../types/shed';
+import { PerformanceStandardSource } from '../../types/batch';
 import { useSubscription } from '../context/SubscriptionContext';
 import { useShortcuts } from '../context/KeyboardShortcutContext';
 import SubscriptionWarning from "../Common/SubscriptionWarning"; // adjust path as needed
@@ -18,6 +19,7 @@ const AddBatch: React.FC = () => {
   const [opening_count, setOpeningCount] = useState('0');
   const [week, setWeek] = useState('0'); // Age starts from 0 weeks
   const [day, setDay] = useState('1');
+  const [performanceStandardSource, setPerformanceStandardSource] = useState<PerformanceStandardSource | ''>('');
   const [isLoading, setIsLoading] = useState(false);
   const [sheds, setSheds] = useState<ShedResponse[]>([]);
   const [isLoadingSheds, setIsLoadingSheds] = useState(true);
@@ -100,6 +102,7 @@ const AddBatch: React.FC = () => {
         age: parseFloat(`${week}.${day}`),
         opening_count: parseInt(opening_count),
         date: batch_date, // already in YYYY-MM-DD from input[type="date"]
+        performance_standard_source: performanceStandardSource || null,
         // standard_hen_day_percentage: standardHenDay,
       };
 
@@ -234,6 +237,20 @@ const AddBatch: React.FC = () => {
                   max="7"
                   placeholder="Enter day (1-7)"
                 />
+              </div>
+
+              <div className="col-md-6">
+                <label className="form-label">Performance Standard</label>
+                <select
+                  className="form-select"
+                  value={performanceStandardSource}
+                  onChange={(e) => setPerformanceStandardSource(e.target.value as PerformanceStandardSource | '')}
+                >
+                  <option value="">Use tenant default</option>
+                  <option value="bovans">Bovans</option>
+                  <option value="bv300">BV300</option>
+                  <option value="highline">Highline W-80</option>
+                </select>
               </div>
 
               <div className="col-12">

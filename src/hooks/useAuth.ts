@@ -5,18 +5,21 @@ import { setAccessToken, setTenantId } from '../services/api';
 export const useAuth = () => {
   const auth = useOidcAuth();
   const [isAuthReady, setIsAuthReady] = useState(false);
+  const [syncedAccessToken, setSyncedAccessToken] = useState<string | null>(null);
   
   useEffect(() => {
     if (auth.user) {
       const organizationId = auth.user.profile['custom:organization'] as string | undefined;
       setTenantId(organizationId || null);
       setAccessToken(auth.user.access_token);
+      setSyncedAccessToken(auth.user.access_token);
       setIsAuthReady(true);
     } else if (!auth.isLoading) {
       // If there's no user and auth is not loading, it's ready
       console.log("Auth: No user found and not loading.");
       setTenantId(null);
       setAccessToken(null);
+      setSyncedAccessToken(null);
       setIsAuthReady(true);
     }
   }, [auth.user, auth.isLoading]);
@@ -32,7 +35,9 @@ export const useAuth = () => {
   
   return {
     isAuthenticated: auth.isAuthenticated,
-    isLoading: auth.isLoading || !isAuthReady, // Combine isLoading with isAuthReady
+    isLoading: auth.isLoading || !isAuthReady || (
+      Boolean(auth.user) && syncedAccessToken !== auth.user?.access_token
+    ),
     user: auth.user,
     isAuthReady, // Expose the ready state
     login: () => auth.signinRedirect(),

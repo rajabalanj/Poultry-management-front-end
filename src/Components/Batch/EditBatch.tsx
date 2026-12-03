@@ -1,7 +1,9 @@
+
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { dailyBatchApi, compositionApi, inventoryItemApi, getTenantId, tenantFeatureApi } from "../../services/api";
+import { dailyBatchApi, batchApi, compositionApi, inventoryItemApi, getTenantId, tenantFeatureApi } from "../../services/api";
 import { DailyBatch } from "../../types/daily_batch";
+import { PerformanceStandardSource } from "../../types/batch";
 import { toast } from "react-toastify";
 import PageHeader from "../Layout/PageHeader";
 import { Modal, Button } from "react-bootstrap";
@@ -23,6 +25,8 @@ const EditBatch: React.FC = () => {
   useEscapeKey(() => navigate(-1));
   const [batch, setBatch] = useState<DailyBatch | null>(null);
   const [initialBatch, setInitialBatch] = useState<DailyBatch | null>(null);
+  const [performanceStandardSource, setPerformanceStandardSource] = useState<PerformanceStandardSource | ''>('');
+  const [initialPerformanceStandardSource, setInitialPerformanceStandardSource] = useState<PerformanceStandardSource | ''>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [batch_type, setBatchType] = useState<string>(); // Default to 'layer'
@@ -70,13 +74,18 @@ const EditBatch: React.FC = () => {
           } catch (e) { }
         }
 
-        const [batches, history, itemHistory] = await Promise.all([
+        const [batches, history, itemHistory, masterBatch] = await Promise.all([
           dailyBatchApi.getDailyBatches(batch_date),
           compositionApi.getFilteredCompositionUsageHistory(batch_date, Number(batchId))
             .catch(err => { console.warn("Composition history failed:", err); return []; }),
           invRestricted ? Promise.resolve([]) : inventoryItemApi.getFilteredInventoryUsageHistory(batch_date, Number(batchId))
-            .catch(err => { console.warn("Inventory history failed:", err); return []; })
+            .catch(err => { console.warn("Inventory history failed:", err); return []; }),
+          batchApi.getBatch(Number(batchId))
         ]);
+
+        const assignedStandard = masterBatch.performance_standard_source ?? '';
+        setPerformanceStandardSource(assignedStandard);
+        setInitialPerformanceStandardSource(assignedStandard);
 
         const found = batches.find(b => b.batch_id === Number(batchId));
         if (found) {
@@ -146,6 +155,7 @@ const EditBatch: React.FC = () => {
       batch.jumbo !== initialBatch.jumbo ||
       batch.cr !== initialBatch.cr ||
       (batch.notes || "") !== (initialBatch.notes || "");
+    const hasStandardChange = performanceStandardSource !== initialPerformanceStandardSource;
 
     // Handle Use Composition
     if (selectedCompositionId) {
@@ -218,7 +228,22 @@ const EditBatch: React.FC = () => {
       }
     }
 
-    if (!hasBatchChanges && !selectedCompositionId && (!selectedItemId || !itemQuantityToUse)) {
+    if (hasStandardChange) {
+      try {
+        await batchApi.updateBatch(Number(batchId), {
+          performance_standard_source: performanceStandardSource || null,
+        });
+        setInitialPerformanceStandardSource(performanceStandardSource);
+        toast.success("Batch performance standard updated");
+        madeChanges = true;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Failed to update performance standard";
+        toast.error(message);
+        hasErrors = true;
+      }
+    }
+
+    if (!hasBatchChanges && !hasStandardChange && !selectedCompositionId && (!selectedItemId || !itemQuantityToUse)) {
       toast.info("No changes to update.");
       return;
     }
@@ -290,6 +315,20 @@ const EditBatch: React.FC = () => {
             </div>
             <form onSubmit={handleSubmit}>
               <div className="row">
+                <div className="col-12 mb-3">
+                  <label className="form-label">Batch Performance Standard</label>
+                  <select
+                    className="form-select"
+                    value={performanceStandardSource}
+                    onChange={(e) => setPerformanceStandardSource(e.target.value as PerformanceStandardSource | '')}
+                  >
+                    <option value="">Use tenant default</option>
+                    <option value="bovans">Bovans</option>
+                    <option value="bv300">BV300</option>
+                    <option value="highline">Highline W-80</option>
+                  </select>
+                  <div className="form-text">Choose a batch-specific standard or inherit the tenant default.</div>
+                </div>
                 {/* Birds Section */}
                 <div className="col-lg-6">
                   <div className="card shadow-sm mb-4">

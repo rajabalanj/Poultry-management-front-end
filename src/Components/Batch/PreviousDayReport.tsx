@@ -76,7 +76,13 @@ const TableRow = memo(({
 
   // Pre-format values to avoid repeated calculations
   const hdValue = row.hd != null ? (Number(row.hd) * 100).toFixed(2) : '';
-  const standardHDValue = row.standard_hen_day_percentage != null ? row.standard_hen_day_percentage.toFixed(2) : '';
+  const standardHDValue = row.standard_hen_day_percentage != null ? Number(row.standard_hen_day_percentage).toFixed(2) : '';
+  const standardSourceLabels: Record<string, string> = {
+    bovans: 'Bovans',
+    bv300: 'BV300',
+    highline: 'Highline W-80',
+  };
+  const standardSourceValue = standardSourceLabels[row.performance_standard_source] || '-';
   const actualFeedValue = row.actual_feed_consumed != null ? Number(row.actual_feed_consumed).toFixed(2) : '';
   const standardFeedValue = row.standard_feed_consumption != null ? Number(row.standard_feed_consumption).toFixed(2) : '';
 
@@ -86,6 +92,7 @@ const TableRow = memo(({
     <tr key={rowKey}>
       {!batchIdFromUrl && <td>{row.batch_no}</td>}
       {batchIdFromUrl && <td>{row.batch_date}</td>}
+      <td>{standardSourceValue}</td>
       <td>{row.shed_no}</td>
       <td>{!batchIdFromUrl ? row.highest_age : row.age}</td>
       <td>{row.opening_count}</td>
@@ -693,6 +700,7 @@ const PreviousDayReport = () => {
                   <tr>
                     {!effectiveBatchId && <th>Batch No</th>}
                     {effectiveBatchId && <th>Batch Date</th>}
+                    <th>Standard</th>
                     <th>Shed No</th>
                     <th>{!effectiveBatchId ? "Highest Age" : "Age"}</th>
                     <th>Opening</th>
@@ -865,13 +873,13 @@ const PreviousDayReport = () => {
                   <div className="row g-3 row-cols-2 row-cols-sm-2 row-cols-md-4">
                     <div className="col">
                       <div className="p-3 bg-white border rounded shadow-sm h-100 d-flex flex-column justify-content-between">
-                        <span className="text-muted small text-uppercase fw-semibold d-block mb-1">Avg HD</span>
+                        <span className="text-muted small text-uppercase fw-semibold d-block mb-1">Overall HD (weighted)</span>
                         <span className="fw-bold fs-5 text-dark">{summaryData.hd != null ? (Number(summaryData.hd) * 100).toFixed(2) : 'N/A'}%</span>
                       </div>
                     </div>
                     <div className="col">
                       <div className="p-3 bg-white border rounded shadow-sm h-100 d-flex flex-column justify-content-between">
-                        <span className="text-muted small text-uppercase fw-semibold d-block mb-1">Avg Std HD</span>
+                        <span className="text-muted small text-uppercase fw-semibold d-block mb-1">Weighted Std HD</span>
                         <span className="fw-bold fs-5 text-dark">{summaryData.standard_hen_day_percentage != null ? Number(summaryData.standard_hen_day_percentage).toFixed(2) : 'N/A'}%</span>
                       </div>
                     </div>

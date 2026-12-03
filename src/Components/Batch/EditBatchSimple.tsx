@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { batchApi } from '../../services/api';
-import { BatchResponse, BatchUpdate } from '../../types/batch';
+import { BatchResponse, BatchUpdate, PerformanceStandardSource } from '../../types/batch';
 import { toast } from 'react-toastify';
 import PageHeader from '../Layout/PageHeader';
 import Loading from '../Common/Loading';
@@ -17,6 +17,7 @@ const EditBatchSimple: React.FC = () => {
   const [openingCount, setOpeningCount] = useState('');
   const [date, setDate] = useState('');
   const [shedChangeDate, setShedChangeDate] = useState('');
+  const [performanceStandardSource, setPerformanceStandardSource] = useState<PerformanceStandardSource | ''>('');
   const [initialBatch, setInitialBatch] = useState<BatchResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +34,7 @@ const EditBatchSimple: React.FC = () => {
         setOpeningCount(data.opening_count?.toString() || '');
         setDate(data.date || '');
         setShedChangeDate(data.shed_change_date || '');
+        setPerformanceStandardSource(data.performance_standard_source ?? '');
         setInitialBatch(data);
       } catch (err) {
         setError('Failed to load batch');
@@ -77,6 +79,9 @@ const EditBatchSimple: React.FC = () => {
     }
     if (shedChangeDate !== (initialBatch.shed_change_date || '')) {
         payload.shed_change_date = shedChangeDate;
+    }
+    if (performanceStandardSource !== (initialBatch.performance_standard_source ?? '')) {
+      payload.performance_standard_source = performanceStandardSource || null;
     }
 
     if (Object.keys(payload).length === 0) {
@@ -185,6 +190,20 @@ const EditBatchSimple: React.FC = () => {
                 showYearDropdown
                 dropdownMode="select"
               />
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label">Performance Standard</label>
+              <select
+                className="form-select"
+                value={performanceStandardSource}
+                onChange={e => setPerformanceStandardSource(e.target.value as PerformanceStandardSource | '')}
+              >
+                <option value="">Use tenant default</option>
+                <option value="bovans">Bovans</option>
+                <option value="bv300">BV300</option>
+                <option value="highline">Highline W-80</option>
+              </select>
             </div>
             
             <div className="col-12">

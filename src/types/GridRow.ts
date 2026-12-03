@@ -1,3 +1,5 @@
+import type { PerformanceStandardSource } from './batch';
+
 export interface GridRow {
     is_active?: boolean;
     batch_id: number;
@@ -5,6 +7,7 @@ export interface GridRow {
     shed_id?: number;
     batch_no: string;
     batch_type?: string;
+    performance_standard_source?: PerformanceStandardSource | null;
     batch_date?: string;
     age?: number;
     highest_age?: number;

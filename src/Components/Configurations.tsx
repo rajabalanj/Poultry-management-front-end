@@ -326,8 +326,8 @@ const Configurations: React.FC = () => {
   const handleSaveStandardPerformance = async () => {
     setSaving(true);
     try {
-      if (standardPerformanceValue !== "bovans" && standardPerformanceValue !== "bv300") {
-        toast.error("Invalid Standard Performance Value. Must be 'bovans' or 'bv300'.");
+      if (!['bovans', 'bv300', 'highline'].includes(standardPerformanceValue)) {
+        toast.error("Invalid Standard Performance Value. Choose Bovans, BV300, or Highline.");
         return;
       }
 
@@ -537,6 +537,7 @@ return (
           >
             <option value="bovans">Bovans</option>
             <option value="bv300">BV300</option>
+            <option value="highline">Highline W-80</option>
           </select>
         </div>
         <div className="mt-3 text-end">
